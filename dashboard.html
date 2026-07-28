@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a href="dashboard.html" class="brand">
+            AccountHub
+        </a>
+
+        <div class="topbar-actions">
+
+            <span id="topbarUsername"></span>
+
+            <button
+                id="logoutButton"
+                class="secondary-button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard-page">
+
+        <section class="welcome-panel">
+
+            <div>
+
+                <p class="eyebrow">
+                    Account Dashboard
+                </p>
+
+                <h1 id="welcomeMessage">
+                    Welcome
+                </h1>
+
+                <p class="welcome-description">
+                    Manage your profile and account settings.
+                </p>
+
+            </div>
+
+            <div
+                id="profileAvatar"
+                class="profile-avatar"
+            >
+                U
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="profile-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            Profile
+                        </p>
+
+                        <h2>Your information</h2>
+                    </div>
+
+                    <a
+                        href="profile.html"
+                        class="primary-link-button"
+                    >
+                        Edit Profile
+                    </a>
+
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <span>First Name</span>
+                        <strong id="firstName"></strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Last Name</span>
+                        <strong id="lastName"></strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Username</span>
+                        <strong id="username"></strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Email</span>
+                        <strong id="email"></strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <aside class="actions-card">
+
+                <p class="eyebrow">
+                    Quick Actions
+                </p>
+
+                <h2>Account settings</h2>
+
+                <a
+                    href="profile.html"
+                    class="action-link"
+                >
+                    <span>✏️</span>
+
+                    <div>
+                        <strong>Edit Profile</strong>
+                        <small>Update your account details</small>
+                    </div>
+                </a>
+
+                <a
+                    href="change-password.html"
+                    class="action-link"
+                >
+                    <span>🔒</span>
+
+                    <div>
+                        <strong>Change Password</strong>
+                        <small>Coming in the next step</small>
+                    </div>
+                </a>
+
+                <a
+                    href="admin.html"
+                    id="adminDashboardLink"
+                    class="action-link"
+                    style="display: none;"
+                >
+                    <span>🛠️</span>
+
+                    <div>
+                        <strong>Admin Dashboard</strong>
+                        <small>Manage users and system settings</small>
+                    </div>
+                </a>
+
+                <button
+                    id="deleteAccountButton"
+                    class="action-link action-button danger-action"
+                    type="button"
+                >
+                    <span>🗑️</span>
+
+                    <div>
+                        <strong>Delete Account</strong>
+                        <small>Permanently remove your account</small>
+                    </div>
+                </button>
+
+                <p
+                    id="dashboardMessage"
+                    class="dashboard-message"
+                ></p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <div id="deleteModal" class="modal-overlay" aria-hidden="true">
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deleteModalTitle"
+        >
+            <div class="modal-icon">!</div>
+
+            <h2 id="deleteModalTitle">
+                Delete Account
+            </h2>
+
+            <p>
+                This action cannot be undone. Your account and profile data will be permanently removed.
+            </p>
+
+            <div class="modal-actions">
+                <button
+                    id="cancelDeleteButton"
+                    type="button"
+                    class="secondary-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="confirmDeleteButton"
+                    type="button"
+                    class="danger-button"
+                >
+                    Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/logout.js"></script>
+
+</body>
+</html>

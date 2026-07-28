@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div class="admin-header-left">
+            <span class="page-tag">ADMIN PANEL</span>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage registered users, permissions and account activity.
+            </p>
+        </div>
+
+        <div class="admin-header-actions">
+
+            <a href="dashboard.html" class="dashboard-link">
+                🏠 My Dashboard
+            </a>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+
+            <div class="admin-profile-text">
+                <span>Signed in as</span>
+                <strong id="adminName">Administrator</strong>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-summary">
+            <div class="summary-card">
+                <h2>Total Users</h2>
+                <p id="totalUsers">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Administrators</h2>
+                <p id="totalAdmins">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Normal Users</h2>
+                <p id="totalNormalUsers">0</p>
+            </div>
+        </section>
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">
+                        Analytics
+                    </p>
+
+                    <h2>
+                        Account Overview
+                    </h2>
+                </div>
+
+                <p class="section-description">
+                    View account registrations, role distribution
+                    and account status.
+                </p>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <article class="chart-card chart-card-wide">
+
+                    <div class="chart-card-header">
+
+                        <div>
+                            <p class="chart-label">
+                                Registrations
+                            </p>
+
+                            <h3>
+                                User Registrations
+                            </h3>
+                        </div>
+
+                        <span class="chart-period">
+                            Last 7 days
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container line-chart-container">
+                        <canvas id="registrationChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <div class="chart-card-header">
+
+                        <div>
+                            <p class="chart-label">
+                                Distribution
+                            </p>
+
+                            <h3>
+                                Users by Role
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="roleChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <div class="chart-card-header">
+
+                        <div>
+                            <p class="chart-label">
+                                Account Status
+                            </p>
+
+                            <h3>
+                                Active vs Disabled
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="users-section">
+
+            <div class="users-section-header">
+                <div>
+                    <h2>Registered Users</h2>
+                    <p>View all accounts registered on the website.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="userSearch"
+                    placeholder="Search users..."
+                >
+            </div>
+
+            <div class="user-controls">
+            <select id="roleFilter">
+                <option value="ALL">All Roles</option>
+                <option value="USER">Users</option>
+                <option value="ADMIN">Admins</option>
+            </select>
+
+            <select id="sortUsers">
+                <option value="id-asc">ID: Low to High</option>
+                <option value="id-desc">ID: High to Low</option>
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="email-asc">Email (A-Z)</option>
+                <option value="email-desc">Email (Z-A)</option>
+            </select>
+        </div>
+
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-message">
+                                Loading users...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="deleteModal" class="modal-overlay hidden">
+
+                <div class="delete-modal">
+
+                    <h2>Delete User</h2>
+
+                    <p id="deleteModalMessage">
+                        Are you sure you want to delete this user?
+                    </p>
+
+                    <div class="modal-actions">
+
+                        <button
+                            id="cancelDeleteButton"
+                            class="modal-cancel-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            id="confirmDeleteButton"
+                            class="modal-delete-button"
+                            type="button"
+                        >
+                            Delete User
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="pagination-bar">
+
+                <p id="usersPaginationInfo">
+                    Showing 0–0 of 0 users
+                </p>
+
+                <div class="pagination-controls">
+
+                    <select id="usersPageSize">
+
+                        <option value="10">
+                            10 per page
+                        </option>
+
+                        <option value="25">
+                            25 per page
+                        </option>
+
+                        <option value="50">
+                            50 per page
+                        </option>
+
+                    </select>
+
+                    <button
+                        id="previousUsersPageButton"
+                        type="button"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+                    <span id="currentUsersPageDisplay">
+                        Page 1
+                    </span>
+
+                    <button
+                        id="nextUsersPageButton"
+                        type="button"
+                        disabled
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="system-activity-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>System Activity</h2>
+
+                    <p>
+                        Review administrative actions performed on user accounts.
+                    </p>
+                </div>
+
+                <a
+                    href="audit-logs.html"
+                    class="audit-logs-link"
+                >
+                    View Audit Logs
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

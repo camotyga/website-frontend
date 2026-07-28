@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Audit Logs</title>
+
+    <link
+        rel="stylesheet"
+        href="css/audit-logs.css"
+    >
+
+</head>
+
+<body>
+
+<div class="audit-page">
+
+    <header class="audit-header">
+
+        <div class="header-content">
+
+            <div class="header-icon">
+                📜
+            </div>
+
+            <div>
+
+                <h1>Audit Logs</h1>
+
+                <p>
+                    Review administrative actions and account activity.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a
+            href="admin.html"
+            class="back-button"
+        >
+            ← Back to Admin
+        </a>
+
+    </header>
+
+    <main class="audit-main">
+
+        <section class="summary-grid">
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    Total Logs
+                </span>
+
+                <strong
+                    id="totalLogs"
+                    class="summary-value"
+                >
+                    0
+                </strong>
+
+            </article>
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    Promotions
+                </span>
+
+                <strong
+                    id="promotionCount"
+                    class="summary-value"
+                >
+                    0
+                </strong>
+
+            </article>
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    Deleted Users
+                </span>
+
+                <strong
+                    id="deletionCount"
+                    class="summary-value"
+                >
+                    0
+                </strong>
+
+            </article>
+
+            <article class="summary-card">
+
+                <span class="summary-label">
+                    Disabled Users
+                </span>
+
+                <strong
+                    id="disabledCount"
+                    class="summary-value"
+                >
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+        <section class="audit-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Activity History</h2>
+
+                    <p>
+                        Search, filter and review recorded administrator actions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="audit-controls">
+
+                <div class="search-group">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+                    <input
+                        type="search"
+                        id="auditSearch"
+                        placeholder="Search admin, action or user"
+                    >
+
+                </div>
+
+                <select id="actionFilter">
+
+                    <option value="ALL">
+                        All Actions
+                    </option>
+
+                    <option value="PROMOTED_USER">
+                        Promoted Users
+                    </option>
+
+                    <option value="DEMOTED_USER">
+                        Demoted Users
+                    </option>
+
+                    <option value="ENABLED_USER">
+                        Enabled Users
+                    </option>
+
+                    <option value="DISABLED_USER">
+                        Disabled Users
+                    </option>
+
+                    <option value="DELETED_USER">
+                        Deleted Users
+                    </option>
+
+                </select>
+
+                <select id="sortOrder">
+
+                    <option value="NEWEST">
+                        Newest First
+                    </option>
+
+                    <option value="OLDEST">
+                        Oldest First
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="audit-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Date & Time</th>
+
+                        <th>Administrator</th>
+
+                        <th>Action</th>
+
+                        <th>Target User</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="auditLogsTableBody">
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="table-message"
+                        >
+                            Loading audit logs...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination-bar">
+
+                <p id="paginationInfo">
+                    Showing 0–0 of 0 logs
+                </p>
+
+                <div class="pagination-controls">
+
+                    <select id="pageSize">
+
+                        <option value="10">
+                            10 per page
+                        </option>
+
+                        <option value="25">
+                            25 per page
+                        </option>
+
+                        <option value="50">
+                            50 per page
+                        </option>
+
+                    </select>
+
+                    <button
+                        id="previousPageButton"
+                        type="button"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+                    <span id="currentPageDisplay">
+                        Page 1
+                    </span>
+
+                    <button
+                        id="nextPageButton"
+                        type="button"
+                        disabled
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/audit-logs.js"></script>
+
+</body>
+
+</html>
